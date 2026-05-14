@@ -25,14 +25,14 @@ export async function generateImage(prompt: string): Promise<string | null> {
     const model = genAI.getGenerativeModel({
       model: "gemini-2.0-flash-exp-image-generation",
       generationConfig: {
-        responseModalities: ["Text", "Image"],
       },
     });
 
     const response = await model.generateContent(prompt);
 
     // Extract the image from the response
-    for (const part of response.response.candidates[0].content.parts) {
+    const parts = response.response.candidates?.[0]?.content?.parts ?? [];
+    for (const part of parts) {
       if (part.inlineData) {
         return part.inlineData.data;
       }
@@ -60,7 +60,6 @@ export async function editImage(
     const model = genAI.getGenerativeModel({
       model: "gemini-2.0-flash-exp-image-generation",
       generationConfig: {
-        responseModalities: ["Text", "Image"],
       },
     });
 
@@ -80,7 +79,8 @@ export async function editImage(
     console.log("Response received from Gemini API");
 
     // Extract the image from the response
-    for (const part of response.response.candidates[0].content.parts) {
+    const parts = response.response.candidates?.[0]?.content?.parts ?? [];
+    for (const part of parts) {
       if (part.text) {
         console.log("Text response:", part.text);
       } else if (part.inlineData) {
@@ -111,7 +111,6 @@ export async function generateStyleSuggestions(
     const model = genAI.getGenerativeModel({
       model: "gemini-2.0-flash-exp-image-generation",
       generationConfig: {
-        responseModalities: ["Text"],
       },
     });
 
@@ -176,7 +175,6 @@ export async function generateAnimationPrompt(
     const model = genAI.getGenerativeModel({
       model: "gemini-2.0-flash-exp-image-generation",
       generationConfig: {
-        responseModalities: ["Text"],
         temperature: 0.8,
         maxOutputTokens: 200,
       },

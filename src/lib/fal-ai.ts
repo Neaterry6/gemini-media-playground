@@ -25,10 +25,6 @@ interface VideoGenerationOutput {
   };
 }
 
-interface VideoGenerationQueueUpdate {
-  status: string;
-  logs: { message: string }[];
-}
 
 /**
  * Generate a video from an image using fal.ai's Veo 2 model
@@ -45,9 +41,10 @@ export async function generateVideo(
     const result = await fal.subscribe("fal-ai/veo2/image-to-video", {
       input,
       logs: true,
-      onQueueUpdate: (update: VideoGenerationQueueUpdate) => {
-        if (update.status === "IN_PROGRESS") {
-          update.logs.map((log) => log.message).forEach(console.log);
+      onQueueUpdate: (update) => {
+        if (update.status === "IN_PROGRESS" && "logs" in update) {
+          const logs = Array.isArray(update.logs) ? update.logs : [];
+          logs.map((log) => log.message).forEach(console.log);
         }
       },
     });
@@ -98,7 +95,7 @@ export async function queueVideoGeneration(
  */
 export async function checkVideoGenerationStatus(
   requestId: string
-): Promise<any> {
+): Promise<unknown> {
   try {
     const status = await fal.queue.status("fal-ai/veo2/image-to-video", {
       requestId,

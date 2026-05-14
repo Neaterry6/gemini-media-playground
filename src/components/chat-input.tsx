@@ -1,6 +1,5 @@
-import React, { useState, FormEvent, useRef } from "react";
+import React, { useState, FormEvent } from "react";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
 import { Send } from "lucide-react";
 
 interface ChatInputProps {
@@ -17,20 +16,6 @@ export function ChatInput({ onSubmit, isLoading }: ChatInputProps) {
     if (prompt.trim()) {
       onSubmit(prompt);
       setPrompt("");
-    }
-  };
-
-  // Auto resize textarea
-  const handleTextareaChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    const textarea = e.target;
-    setPrompt(textarea.value);
-
-    // Auto-resize logic if needed for multi-line text
-    if (textarea.value === "") {
-      textarea.style.height = "56px";
-    } else {
-      textarea.style.height = "auto";
-      textarea.style.height = `${Math.min(textarea.scrollHeight, 150)}px`;
     }
   };
 

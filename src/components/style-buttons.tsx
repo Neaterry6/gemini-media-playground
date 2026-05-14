@@ -4,10 +4,8 @@ import { Button } from "./ui/button";
 import {
   RefreshCw,
   Paintbrush,
-  Wand2,
   Sparkles,
   Palette,
-  Glasses,
   Stars,
   Zap,
   Camera,
