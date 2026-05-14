@@ -1,18 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card";
 import { ChatInput } from "@/components/chat-input";
 import { ChatContainer } from "@/components/chat-container";
 import { StyleButtons } from "@/components/style-buttons";
-import { ImageDisplay } from "@/components/image-display";
 import {
   generateImage,
   editImage,
@@ -20,7 +11,7 @@ import {
   generateAnimationPrompt,
 } from "@/lib/gemini";
 import { generateVideo } from "@/lib/fal-ai";
-import { fileToBase64, base64ToDataURL } from "@/lib/image-utils";
+import { base64ToDataURL } from "@/lib/image-utils";
 import { Toaster } from "sonner";
 import { toast } from "sonner";
 
@@ -49,7 +40,6 @@ export default function Home() {
   >(null);
   const [isSuggestionsLoading, setIsSuggestionsLoading] =
     useState<boolean>(false);
-  const [videoUrl, setVideoUrl] = useState<string | null>(null);
   const [isGeneratingVideo, setIsGeneratingVideo] = useState<boolean>(false);
   const [isInitializing, setIsInitializing] = useState<boolean>(true);
   const [hasInitialized, setHasInitialized] = useState<boolean>(false);
@@ -379,8 +369,6 @@ export default function Home() {
       setMessages((prev) => prev.filter((msg) => msg !== loadingMessage));
 
       if (videoResult) {
-        setVideoUrl(videoResult);
-
         // Add assistant response with video
         const assistantMessage: Message = {
           role: "assistant",
@@ -487,9 +475,7 @@ export default function Home() {
         );
 
         if (videoResult) {
-          setVideoUrl(videoResult);
-
-          // Add assistant response with video - this is the only message we'll show
+            // Add assistant response with video - this is the only message we'll show
           const assistantMessage: Message = {
             role: "assistant",
             content: "Here's your animated video:",
@@ -555,9 +541,7 @@ export default function Home() {
         );
 
         if (videoResult) {
-          setVideoUrl(videoResult);
-
-          // Add assistant response with video
+            // Add assistant response with video
           const assistantMessage: Message = {
             role: "assistant",
             content: "Here's your animated video:",

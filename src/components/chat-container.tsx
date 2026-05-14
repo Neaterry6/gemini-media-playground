@@ -4,12 +4,9 @@ import { ChatMessage, ChatMessageProps } from "./chat-message";
 import { ThinkingAnimation } from "./thinking-animation";
 import {
   Sparkles,
-  Palette,
-  Camera,
   Mountain,
   Coffee,
   HeartHandshake,
-  Bone,
   Building2,
   Sunset,
 } from "lucide-react";
@@ -135,13 +132,13 @@ export function ChatContainer({
             Gemini Playground
           </h2>
           <p className="text-muted-foreground max-w-md mb-6 font-sans">
-            Enter a prompt to generate images using Google's Gemini AI.
+            Enter a prompt to generate images using Google&apos;s Gemini AI.
           </p>
           <div className="flex flex-col gap-2 max-w-md text-sm">
             <div className="p-3 bg-muted/30 rounded-lg backdrop-blur-sm">
               <p className="font-medium mb-1 font-sans">✨ Generate images</p>
               <p className="text-muted-foreground font-sans">
-                "Create a futuristic city with flying cars and neon lights"
+                &quot;Create a futuristic city with flying cars and neon lights&quot;
               </p>
             </div>
             <div className="p-3 bg-muted/30 rounded-lg backdrop-blur-sm">

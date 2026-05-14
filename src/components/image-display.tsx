@@ -1,11 +1,9 @@
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { base64ToDataURL, downloadBase64Image } from "@/lib/image-utils";
 import { Textarea } from "@/components/ui/textarea";
-import { Download, Pencil, Check, X, Film, Wand2, Play } from "lucide-react";
-import { VideoPlayer } from "./video-player";
-import { toast } from "sonner";
+import { Download, Pencil, Check, X, Film, Wand2 } from "lucide-react";
 
 interface ImageDisplayProps {
   imageBase64: string | null;
