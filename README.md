@@ -100,6 +100,38 @@ A powerful and intuitive web application that leverages Google's Gemini 2.0 Flas
 
 5. Open [http://localhost:3000](http://localhost:3000) in your browser
 
+## Deployment Troubleshooting
+
+### `404: NOT_FOUND` / `DEPLOYMENT_NOT_FOUND` (Vercel)
+
+If you see an error like:
+
+```
+404: NOT_FOUND
+Code: DEPLOYMENT_NOT_FOUND
+ID: cpt1::...
+```
+
+this is usually a **deployment URL/environment issue**, not an app runtime bug. Check:
+
+1. **Deployment URL is valid**
+   - Ensure you are opening the active Vercel production URL for this project.
+   - Preview URLs are ephemeral and can be deleted when old commits or projects are removed.
+
+2. **Project is linked to the correct Git repository**
+   - In Vercel project settings, verify the connected Git repo/branch is correct.
+
+3. **Latest deployment exists and is ready**
+   - Trigger a new deployment from the latest commit and wait for it to reach `Ready`.
+
+4. **Custom domain is assigned to the right project**
+   - If using a custom domain, verify the domain is attached to this Vercel project and DNS records are correct.
+
+5. **Environment variables are set in Vercel**
+   - `NEXT_PUBLIC_GEMINI_API_KEY`
+   - `NEXT_PUBLIC_FAL_KEY`
+   - Missing variables usually cause app errors (not 404), but they should still be verified for a healthy deployment.
+
 ## How to Use
 
 ### Generating Images
